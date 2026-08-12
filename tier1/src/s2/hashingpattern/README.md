@@ -55,3 +55,16 @@ Two Sum hỏi không chỉ “complement có tồn tại không?” mà còn “
 3. Key domain có nhỏ, cố định không? Nếu có, array frequency có thể đơn giản hơn HashMap.
 4. Time giảm đổi lấy bao nhiêu memory?
 5. Chạy bản `WithTrace` trước, rồi đọc lại bản method sạch như khi interview.
+
+## Cầu nối sang Step 3 — Two Pointers
+
+Trong Two Sum ở Step 2, input không có thứ tự nên `HashMap` giúp đạt `O(n)` time nhưng cần `O(n)` space để nhớ các value đã thấy.
+
+Step 3 bắt đầu với **Two Sum II / Pair Sum in Sorted Array**. Vẫn là tìm pair có tổng bằng `target`, nhưng input đã **sorted**. Đây là property mới: nếu tổng của hai đầu quá nhỏ, tăng con trỏ trái; nếu quá lớn, giảm con trỏ phải.
+
+| Input | Algorithm | Time | Space |
+| --- | --- | --- | --- |
+| Unsorted pair sum | HashMap | `O(n)` | `O(n)` |
+| Sorted pair sum | Two Pointers | `O(n)` | `O(1)` |
+
+Đây là điểm then chốt: **input property quyết định algorithm**. Trước khi chọn data structure, luôn hỏi input có sorted, contiguous hay một structure đặc biệt nào có thể khai thác không.
