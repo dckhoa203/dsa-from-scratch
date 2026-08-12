@@ -54,3 +54,4 @@ DP được học gần cuối: hãy chắc Array, Hashing, Window và recursion
 ## Bài hiện có
 
 - [Tier 1 / Step 1 — Array + Hashing: Two Sum](tier1/src/s1/arrayhashing/twosum/README.md)
+- [Tier 1 / Step 2 — Hashing Pattern: Set, Map, Frequency Map](tier1/src/s2/hashingpattern/README.md)
