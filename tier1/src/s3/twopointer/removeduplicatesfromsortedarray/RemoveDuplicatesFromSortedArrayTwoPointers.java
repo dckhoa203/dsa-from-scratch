@@ -10,9 +10,9 @@ public class RemoveDuplicatesFromSortedArrayTwoPointers {
 
     // ================================
     // fast = explore / read
-    // -> what am I currently examining? Hien tai toi dang xem xet cai gi?
+    // => what am I currently examining? Hien tai toi dang xem xet cai gi?
     // slow = boundary / write / accepted data
-    // -> what does valid processed data end? Du lieu da xu ly hop le ket thuc o dau?
+    // => what does valid processed data end? Du lieu da xu ly hop le ket thuc o dau?
 
     public static int removeDuplicates(int[] nums) {
 
