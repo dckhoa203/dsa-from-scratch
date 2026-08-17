@@ -4,20 +4,12 @@ import java.util.Arrays;
 
 public class MoveZeroShiftRight {
 
-    // ==================================
-    // NAIVE 2
-    // gap zero thi shift toan bo sang phai
-    // Time O(n) zero x O(n) shift = O(n2)
-    // Space O(1)
-    // ====================================
-
+    // When a zero is found, shift every following value left.
+    // Time O(n²) worst case - Space O(1)
     public static void moveZeros(int[] nums) {
-
         for (int i = 0; i < nums.length; i++) {
-
             if (nums[i] == 0) {
-
-                for (int j = i; j < nums.length -1; j++) {
+                for (int j = i; j < nums.length - 1; j++) {
                     nums[j] = nums[j + 1];
                 }
 
@@ -26,11 +18,25 @@ public class MoveZeroShiftRight {
         }
     }
 
+    public static void moveZerosWithTrace(int[] nums) {
+        System.out.println("Shift approach: every zero shifts the remaining values.");
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] == 0) {
+                System.out.println("Zero at index " + i + " -> shift left.");
+
+                for (int j = i; j < nums.length - 1; j++) {
+                    nums[j] = nums[j + 1];
+                }
+
+                nums[nums.length - 1] = 0;
+                System.out.println(Arrays.toString(nums));
+            }
+        }
+    }
+
     public static void main(String[] args) {
-        int[] nums = new int[]{0, 1, 0, 3, 12};
-
-        moveZeros(nums);
-
-        System.out.println(Arrays.toString(nums));
+        int[] nums = {0, 1, 0, 3, 12};
+        moveZerosWithTrace(nums);
     }
 }

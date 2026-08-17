@@ -2,31 +2,22 @@ package s3.twopointer.validpalindrome;
 
 public class ValidPalindromeTwoPointers {
 
-    // =====================================
-    // s = "racecar"
-    // ? doc xuoi va nguoc giong nhau ko
+    // Ignore non-alphanumeric characters and compare case-insensitively.
     // Time O(n) - Space O(1)
-    // =======================================
-    // approach evolution:
-    // =======================================
-    // Reverse + compare
-    // O(n) time / O(n) space
-    //     ↓
-    // Notice symmetric positions
-    //    ↓
-    // Two pointers
-    //    ↓
-    // O(n) time / O(1) space
-    // =======================================
-
     public static boolean isPalindrome(String s) {
-
         int left = 0;
         int right = s.length() - 1;
 
         while (left < right) {
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            }
 
-            if (s.charAt(left) != s.charAt(right)) {
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            }
+
+            if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
                 return false;
             }
 
@@ -37,13 +28,42 @@ public class ValidPalindromeTwoPointers {
         return true;
     }
 
-    public static void main(String[] args) {
+    public static boolean isPalindromeWithTrace(String s) {
+        int left = 0;
+        int right = s.length() - 1;
 
-        String s = "racecar";
+        System.out.println("Two Pointers: skip non-alphanumeric characters.");
 
-        boolean result = isPalindrome(s);
+        while (left < right) {
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
+                System.out.println("Skip left '" + s.charAt(left) + "'");
+                left++;
+            }
 
-        System.out.println(result);
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
+                System.out.println("Skip right '" + s.charAt(right) + "'");
+                right--;
+            }
+
+            char leftChar = Character.toLowerCase(s.charAt(left));
+            char rightChar = Character.toLowerCase(s.charAt(right));
+            System.out.println("Compare '" + leftChar + "' and '" + rightChar + "'");
+
+            if (leftChar != rightChar) {
+                System.out.println("Different -> not a palindrome.");
+                return false;
+            }
+
+            left++;
+            right--;
+        }
+
+        System.out.println("All symmetric characters match.");
+        return true;
     }
 
+    public static void main(String[] args) {
+        boolean result = isPalindromeWithTrace("A man, a plan, a canal: Panama");
+        System.out.println(result);
+    }
 }

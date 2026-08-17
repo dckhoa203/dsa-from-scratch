@@ -1,21 +1,14 @@
 package s3.twopointer.removeduplicatesfromsortedarray;
 
+import java.util.Arrays;
+
 public class RemoveDuplicatesFromSortedArrayTwoPointers {
 
-    // ================================
-    // sinal: array đã sorted => two pointer, need:
-    // read pointer -> fast pointer
-    // write pointer -> slow pointer
+    // nums must be sorted.
+    // Invariant: nums[0..slow] contains all unique values processed so far.
+    // fast reads; slow marks the final accepted value.
     // Time O(n) - Space O(1)
-
-    // ================================
-    // fast = explore / read
-    // => what am I currently examining? Hien tai toi dang xem xet cai gi?
-    // slow = boundary / write / accepted data
-    // => what does valid processed data end? Du lieu da xu ly hop le ket thuc o dau?
-
     public static int removeDuplicates(int[] nums) {
-
         if (nums.length == 0) {
             return 0;
         }
@@ -23,21 +16,45 @@ public class RemoveDuplicatesFromSortedArrayTwoPointers {
         int slow = 0;
 
         for (int fast = 1; fast < nums.length; fast++) {
-
             if (nums[fast] != nums[slow]) {
-                slow++;
-                nums[slow] = nums[fast];
+                nums[++slow] = nums[fast];
             }
         }
 
-        return slow;
+        return slow + 1;
+    }
+
+    public static int removeDuplicatesWithTrace(int[] nums) {
+        if (nums.length == 0) {
+            System.out.println("Empty array -> k = 0");
+            return 0;
+        }
+
+        int slow = 0;
+        System.out.println("Invariant: nums[0..slow] is the unique prefix.");
+
+        for (int fast = 1; fast < nums.length; fast++) {
+            System.out.println("slow = " + slow + " (" + nums[slow] + "), fast = "
+                    + fast + " (" + nums[fast] + ")");
+
+            if (nums[fast] != nums[slow]) {
+                nums[++slow] = nums[fast];
+                System.out.println("New value -> write at " + slow + ", prefix = "
+                        + Arrays.toString(Arrays.copyOf(nums, slow + 1)));
+            } else {
+                System.out.println("Duplicate -> keep slow where it is.");
+            }
+        }
+
+        int length = slow + 1;
+        System.out.println("k = " + length + ", unique prefix = "
+                + Arrays.toString(Arrays.copyOf(nums, length)));
+        return length;
     }
 
     public static void main(String[] args) {
         int[] nums = {1, 1, 2, 2, 3};
-
-        int result = removeDuplicates(nums);
-
-        System.out.println(result);
+        int length = removeDuplicatesWithTrace(nums);
+        System.out.println("k = " + length);
     }
 }

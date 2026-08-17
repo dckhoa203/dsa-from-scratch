@@ -4,22 +4,13 @@ import java.util.Arrays;
 
 public class TwoSumNaiveSolution {
 
-    // ===============================
-    // nums = [2, 7, 11, 15]
-    // target = 9
-    // -> Tim 2 phan tu co tong = 9
-    // ===============================
-
-    // naive solution: brute force (vet can)
-    // problem: try every possible pair (Thu moi cap co the)
-    // Time O(n2)
-    // Space O(1)
+    // Two Sum II contract: nums is sorted; return 1-based indexes.
+    // Time O(n²) - Space O(1)
     public static int[] twoSum(int[] nums, int target) {
-
-        for (int i =0; i < nums.length; i++) {
-            for (int j = i+1; j < nums.length; j++) {
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
                 if (nums[i] + nums[j] == target) {
-                    return new int[]{i, j};
+                    return new int[]{i + 1, j + 1};
                 }
             }
         }
@@ -27,22 +18,30 @@ public class TwoSumNaiveSolution {
         return new int[]{-1, -1};
     }
 
-    // better approach: HashMap
-    // complete = target - current
-    // sinal: The array isn't sorted
-    // Time O(n) - Space O(n)
-    //
-    // ? Can you solve it without extra space?
-    // sinal: The array is sorted -> two pointer
-    // Time O(n) - Space O(1)
+    public static int[] twoSumWithTrace(int[] nums, int target) {
+        System.out.println("Naive approach: try every pair.");
+
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+                int sum = nums[i] + nums[j];
+                System.out.println("Check [" + i + ", " + j + "]: "
+                        + nums[i] + " + " + nums[j] + " = " + sum);
+
+                if (sum == target) {
+                    System.out.println("Found target. Two Sum II indexes: ["
+                            + (i + 1) + ", " + (j + 1) + "]");
+                    return new int[]{i + 1, j + 1};
+                }
+            }
+        }
+
+        System.out.println("No pair found.");
+        return new int[]{-1, -1};
+    }
 
     public static void main(String[] args) {
         int[] nums = {2, 7, 11, 15};
-        int target = 9;
-
-        int[] result = twoSum(nums, target);
-
+        int[] result = twoSumWithTrace(nums, 9);
         System.out.println(Arrays.toString(result));
     }
-
 }

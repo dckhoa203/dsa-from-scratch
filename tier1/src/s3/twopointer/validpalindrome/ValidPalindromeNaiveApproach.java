@@ -1,47 +1,41 @@
 package s3.twopointer.validpalindrome;
 
-import java.util.Arrays;
-
 public class ValidPalindromeNaiveApproach {
 
-    // =====================================
-    // s = "racecar"
-    // ? doc xuoi va nguoc giong nhau ko
-    // naive solution: reverse string - compare original
+    // LeetCode Valid Palindrome: ignore non-alphanumeric characters and case.
     // Time O(n) - Space O(n)
-    // =======================================
+    public static boolean isPalindrome(String s) {
+        String normalized = normalize(s);
+        String reversed = new StringBuilder(normalized).reverse().toString();
 
-    private static boolean isPalindrome(String s) {
-
-        String reversed = new StringBuilder(s)
-                .reverse().toString();
-
-        System.out.println(reversed);
-
-        return s.equals(reversed);
+        return normalized.equals(reversed);
     }
 
-    private static boolean isPalindrome1(String s) {
+    public static boolean isPalindromeWithTrace(String s) {
+        String normalized = normalize(s);
+        String reversed = new StringBuilder(normalized).reverse().toString();
 
-        char[] arr = new char[s.length()];
-        int index = 0;
+        System.out.println("Normalized: " + normalized);
+        System.out.println("Reversed:   " + reversed);
+        System.out.println(normalized.equals(reversed) ? "Match -> palindrome." : "Different -> not a palindrome.");
 
-        for (int i = s.length() - 1; i >= 0; i--) {
-            arr[index] = s.charAt(i);
-            index++;
+        return normalized.equals(reversed);
+    }
+
+    private static String normalize(String s) {
+        StringBuilder normalized = new StringBuilder();
+
+        for (char c : s.toCharArray()) {
+            if (Character.isLetterOrDigit(c)) {
+                normalized.append(Character.toLowerCase(c));
+            }
         }
 
-        char[] charS = s.toCharArray();
-
-        return Arrays.equals(arr, charS);
+        return normalized.toString();
     }
 
     public static void main(String[] args) {
-
-        String s = "racecar";
-
-        boolean result = isPalindrome(s);
-
+        boolean result = isPalindromeWithTrace("A man, a plan, a canal: Panama");
         System.out.println(result);
     }
 }
