@@ -20,9 +20,7 @@ public class MaxSumSlidingWindow {
      */
 
     public static int maxSum(int[] nums, int k) {
-        if (nums == null || k <= 0 || k > nums.length) {
-            throw new IllegalArgumentException("Invalid Input");
-        }
+        validateInput(nums, k);
 
         int windowSum = 0;
 
@@ -46,6 +44,37 @@ public class MaxSumSlidingWindow {
         return maxSum;
     }
 
+    public static int maxSumWithTrace(int[] nums, int k) {
+        validateInput(nums, k);
+
+        int windowSum = 0;
+        for (int i = 0; i < k; i++) {
+            windowSum += nums[i];
+        }
+
+        int maxSum = windowSum;
+        System.out.println("Build first window [0, " + (k - 1) + "]: sum = " + windowSum);
+
+        for (int right = k; right < nums.length; right++) {
+            int incoming = nums[right];
+            int outgoing = nums[right - k];
+            windowSum = windowSum + incoming - outgoing;
+
+            System.out.println("Slide to window [" + (right - k + 1) + ", " + right + "]: +"
+                    + incoming + ", -" + outgoing + ", sum = " + windowSum);
+            maxSum = Math.max(maxSum, windowSum);
+        }
+
+        System.out.println("Maximum sum = " + maxSum);
+        return maxSum;
+    }
+
+    private static void validateInput(int[] nums, int k) {
+        if (nums == null || nums.length == 0 || k <= 0 || k > nums.length) {
+            throw new IllegalArgumentException("nums must be non-empty and k must be in [1, nums.length]");
+        }
+    }
+
     /*
     [2, 1, 5]              sum = 8
         [1, 5, 1]          sum = 8 - 2 + 1 = 7
@@ -56,7 +85,7 @@ public class MaxSumSlidingWindow {
         int[] nums = new int[]{2, 1, 5, 1, 3, 2};
         int k = 3;
 
-        int result = maxSum(nums, k);
+        int result = maxSumWithTrace(nums, k);
 
         System.out.println(result);
     }

@@ -25,5 +25,5 @@ replay_pid*
 
 single-thread/single-thread.iml
 .idea/
-.out/
+/out/
 *.iml
